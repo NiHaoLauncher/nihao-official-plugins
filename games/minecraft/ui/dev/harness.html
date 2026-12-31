@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <title>Minecraft module — design harness</title>
+</head>
+<body>
+  <div id="root"></div>
+  <script>
+    // Renders any crash into the page (the harness has no dev overlay to fall back on).
+    function show(msg) {
+      var el = document.getElementById("harness-error") || document.createElement("pre");
+      el.id = "harness-error";
+      el.style.cssText = "position:fixed;inset:auto 0 0 0;max-height:50%;overflow:auto;margin:0;padding:12px;background:#2a0f12;color:#ff9c9c;font:12px/1.5 Consolas,monospace;z-index:99999;white-space:pre-wrap";
+      el.textContent += msg + "\n";
+      document.body.appendChild(el);
+    }
+    window.addEventListener("error", function (e) { show(e.message + " @ " + e.filename + ":" + e.lineno); });
+    window.addEventListener("unhandledrejection", function (e) { show("rejected: " + String(e.reason)); });
+  </script>
+  <script type="module" src="./harness.tsx"></script>
+</body>
+</html>

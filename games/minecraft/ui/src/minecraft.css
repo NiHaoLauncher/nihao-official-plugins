@@ -71,16 +71,38 @@
     flex-shrink: 0;
     width: 220px;
     height: 130px;
-    border-radius: 10px;
+    border-radius: var(--nh-radius-card);
     overflow: hidden;
     cursor: pointer;
     background-color: var(--second-background-color);
-    box-shadow: 0 4px 6px color-mix(in srgb, var(--nh-shade) 30%, transparent);
-    transition: transform 0.1s ease;
+    box-shadow: 0 2px 6px color-mix(in srgb, var(--nh-shade) 30%, transparent);
+    transition: transform 0.16s ease, box-shadow 0.16s ease;
 }
 
+/*
+ * A tile lifts and gets an accent edge instead of growing by 5%: the grid stays still, so the
+ * neighbouring tiles don't twitch while the pointer crosses them.
+ */
 .modpack-tile:hover {
-    transform: scale(1.05);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px color-mix(in srgb, var(--nh-shade) 55%, transparent);
+}
+
+.modpack-tile:focus-visible {
+    outline: 2px solid var(--main-color);
+    outline-offset: 2px;
+}
+
+/* The hover ring is drawn inside the tile so the neighbouring gap does not change. */
+.modpack-tile:hover::after,
+.modpack-tile:focus-visible::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1.5px var(--main-color);
 }
 
 .modpack-tile-background {
@@ -927,7 +949,6 @@ select option:checked {
 
 button.launch-chip-btn { font-family: inherit; text-align: left; cursor: pointer; }
 button.launch-chip-btn:hover { border-color: var(--main-color); }
-.launch-chip .loader-label-icon { width: 14px; height: 14px; }
 .launch-chip .loader-label-icon { width: 24px; height: 24px; flex-shrink: 0; }
 .launch-chip-text { display: flex; flex-direction: column; gap: 3px; }
 .launch-chip-text b { font-size: 12px; font-weight: 700; text-transform: uppercase; }
@@ -1906,17 +1927,22 @@ button.launch-chip-btn:hover { border-color: var(--main-color); }
 
 .play-target-icon { position: relative; flex-shrink: 0; width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; }
 .play-target-icon img { width: 100%; height: 100%; border-radius: 4px; object-fit: cover; image-rendering: pixelated; }
+/* Glyph fallback (worlds/servers without their own icon): inherits the chip's text colour. */
+.play-target-glyph { width: 18px; height: 18px; flex-shrink: 0; opacity: 0.75; }
+.play-target.active .play-target-glyph { opacity: 1; }
 .play-target-dot { position: absolute; right: -3px; bottom: -3px; width: 9px; height: 9px; border-radius: 50%; border: 2px solid color-mix(in srgb, var(--main-background-color) 90%, transparent); box-sizing: content-box; }
 .play-target-dot.online { background: var(--nh-ok, #3ba55d); }
 .play-target-dot.offline { background: var(--nh-danger); }
 
 .screenshot-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; }
-.screenshot-tile { position: relative; aspect-ratio: 16 / 9; padding: 0; border: none; border-radius: 8px; overflow: hidden; cursor: pointer; background-color: rgba(255, 255, 255, 0.06); }
+.screenshot-tile { position: relative; aspect-ratio: 16 / 9; padding: 0; border: none; border-radius: var(--nh-radius-card); overflow: hidden; cursor: pointer; background-color: rgba(255, 255, 255, 0.06); }
 .screenshot-tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.screenshot-tile { transition: transform 0.1s ease; }
-.screenshot-tile img { opacity: 0.5; filter: grayscale(60%); transition: filter 0.2s ease, opacity 0.2s ease; }
-.screenshot-tile:hover, .screenshot-tile.selected { transform: scale(1.05); z-index: 1; }
+.screenshot-tile { transition: transform 0.16s ease, box-shadow 0.16s ease; }
+.screenshot-tile img { opacity: 0.55; filter: grayscale(55%); transition: filter 0.2s ease, opacity 0.2s ease; }
+.screenshot-tile:hover, .screenshot-tile.selected { transform: translateY(-2px); box-shadow: 0 10px 24px color-mix(in srgb, var(--nh-shade) 55%, transparent); z-index: 1; }
 .screenshot-tile:hover img, .screenshot-tile.selected img { opacity: 1; filter: grayscale(0%); }
+.screenshot-tile:focus-visible { outline: 2px solid var(--main-color); outline-offset: 2px; }
+.screenshot-tile.selected { outline: 2px solid var(--main-color); outline-offset: 1px; }
 .screenshots-page { height: 100%; box-sizing: border-box; padding: 20px; overflow-y: auto; }
 /*
  * Scales up to the full modal's width (max-height alone only shrinks). The height leaves 65px
@@ -2670,3 +2696,135 @@ span.share-row-chevron { visibility: hidden; }
     .modpack-browse-bar .market-search { display: block; }
     .modpack-browse-search-toggle { display: none; }
 }
+
+/* ---------------------------------------------------------------------------------------------
+ * Page shell of the module's own pages (My modpacks, Screenshots, Content manager): a header
+ * strip with the section's controls, then the scrolling body. Both were inline styles before, so
+ * the pages could not share spacing or states.
+ * ------------------------------------------------------------------------------------------- */
+.mc-page {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+}
+
+.mc-page-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+    min-height: 50px;
+    padding: 8px 20px;
+}
+
+.mc-page-body {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+}
+
+.mc-page-title {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+}
+
+/* Instance count next to the tabs: quiet, not a button. */
+.mc-page-count {
+    padding: 1px 8px;
+    border-radius: 999px;
+    background-color: color-mix(in srgb, var(--nh-fg) 10%, transparent);
+    color: color-mix(in srgb, var(--nh-fg) 65%, transparent);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.mc-page-head .mc-page-action {
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    border: none;
+    border-radius: 999px;
+    background-color: var(--main-color);
+    color: #fff;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.mc-page-head .mc-page-action:hover { background-color: var(--main-second-color); }
+
+/*
+ * Empty and loading states: an icon over a short heading and one line of explanation, centred in
+ * the body. Before, every one of them was a bare paragraph.
+ */
+.mc-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 56px 24px;
+    text-align: center;
+}
+
+.mc-state-icon {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 16px;
+    background-color: color-mix(in srgb, var(--nh-fg) 6%, transparent);
+    color: var(--main-color);
+}
+
+.mc-state-icon svg { width: 24px; height: 24px; }
+
+.mc-state h3 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.mc-state p {
+    margin: 0;
+    max-width: 42ch;
+    color: color-mix(in srgb, var(--nh-fg) 62%, transparent);
+    font-size: 12.5px;
+    line-height: 1.55;
+}
+
+.mc-state button {
+    margin-top: 4px;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 999px;
+    background-color: var(--main-color);
+    color: #fff;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.mc-state button:hover { background-color: var(--main-second-color); }
+.mc-state.mc-state-error { color: var(--nh-danger); }
+
+/* Loading: same block, with a small spinner instead of the icon. */
+.mc-state-spinner {
+    width: 26px;
+    height: 26px;
+    box-sizing: border-box;
+    border-radius: 50%;
+    border: 2px solid color-mix(in srgb, var(--nh-fg) 18%, transparent);
+    border-top-color: var(--main-color);
+    animation: mc-spin 0.8s linear infinite;
+}
+
+@keyframes mc-spin { to { transform: rotate(1turn); } }

@@ -11,6 +11,7 @@ import TrashIcon from "@shared/assets/icons/trash.svg?react";
 import DownloadIcon from "@shared/assets/icons/download.svg?react";
 import CopyIcon from "@shared/assets/icons/copy.svg?react";
 import ChevronDownIcon from "@shared/assets/icons/chevron-down.svg?react";
+import ScreenshotsIcon from "@shared/assets/icons/screenshots.svg?react";
 import { ModpackEntry, ScreenshotEntry } from "./types";
 import { useDismiss, useOnScreen } from "./hooks";
 import { LoaderLabel } from "./components";
@@ -225,7 +226,11 @@ export function ScreenshotsPage() {
   return (
     <div className="screenshots-page">
       {shots && shots.length === 0 ? (
-        <p>{t("minecraft.screenshots.empty", "No screenshots yet \u2014 press F2 in game.")}</p>
+        <div className="mc-state">
+          <span className="mc-state-icon"><ScreenshotsIcon /></span>
+          <h3>{t("minecraft.screenshots.empty_title", "No screenshots yet")}</h3>
+          <p>{t("minecraft.screenshots.empty", "No screenshots yet — press F2 in game.")}</p>
+        </div>
       ) : (
         <>
         <div className="screenshot-toolbar">

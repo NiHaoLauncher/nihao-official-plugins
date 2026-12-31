@@ -1,0 +1,44 @@
+/* Chrome of the harness page only — the window replica around the module under test. */
+.hx-root { display: flex; flex-direction: column; gap: 14px; padding: 16px; align-items: flex-start; }
+.hx-toolbar { display: flex; gap: 6px; align-items: center; }
+.hx-btn {
+  padding: 6px 13px; border-radius: 999px; border: 1px solid rgba(255,255,255,.12);
+  background: transparent; color: #98a1ab; font-size: 12.5px; cursor: pointer;
+}
+.hx-btn.on { background: rgba(74,144,217,.2); border-color: rgba(74,144,217,.6); color: #fff; }
+.hx-gap { flex: 1; }
+
+.hx-window {
+  position: relative; display: flex; flex-direction: column; overflow: hidden;
+  border-radius: 12px; border: 1px solid rgba(255,255,255,.1);
+  background: var(--main-background-color);
+}
+.hx-bar {
+  height: 50px; flex: none; display: flex; align-items: center; gap: 10px; padding: 0 7px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.hx-brand {
+  width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center;
+  background: linear-gradient(140deg,#4a90d9,#2a5f96); font-weight: 800; font-size: 14px; color: #fff;
+}
+.hx-quick { display: flex; gap: 4px; padding: 4px; border-radius: 14px; background: rgba(255,255,255,.05); }
+.hx-tile {
+  width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center;
+  background: linear-gradient(135deg,#3f5a6b,#28343d); font-size: 10px; font-weight: 700; color: #d6e3ec;
+}
+.hx-tile.on { outline: 2px solid var(--main-color); outline-offset: 1px; }
+.hx-icon { width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center; color: #aab4be; font-size: 15px; }
+.hx-icon:hover { background: rgba(255,255,255,.08); }
+.hx-wc { display: flex; gap: 6px; }
+.hx-wc i {
+  width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center;
+  background: rgba(255,255,255,.06); color: #c6ccd3; font-style: normal; font-size: 12px;
+}
+.hx-page { flex: 1; min-height: 0; overflow: hidden; position: relative; }
+.hx-progress {
+  height: 40px; flex: none; display: flex; align-items: center; gap: 12px; padding: 0 16px;
+  border-top: 1px solid var(--border-subtle); background: #12151a; font-size: 11.5px; color: #aeb7c0;
+}
+.hx-progress b { color: #e8edf2; font-size: 12px; }
+.hx-bar-track { position: relative; flex: 1; height: 4px; border-radius: 3px; background: rgba(255,255,255,.1); overflow: hidden; }
+.hx-bar-track i { position: absolute; inset: 0 auto 0 0; width: 62%; background: var(--main-color); }

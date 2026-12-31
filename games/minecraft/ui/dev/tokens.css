@@ -1,0 +1,48 @@
+/*
+ * Launcher design tokens, copied from src/App.css :root so the module renders with the same
+ * colours/radii in the standalone harness.
+ */
+:root {
+  --indent-distance: 5px;
+  --border-radius: 12px;
+
+  --main-color: #4a90d9;
+  --main-second-color: #69acf5;
+  --main-background-color: #191919;
+  --second-background-color: rgb(32, 32, 32);
+  --modal-background-color: #191919;
+  --mainbar-background-color: #202020;
+  --hr-color: rgba(255, 255, 255, 0.5);
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --control-background-color: rgba(255, 255, 255, 0.05);
+
+  --text-color: white;
+  --text-disabled-color: #666;
+  --text-secondary-color: #666;
+
+  --nh-ok: #3fb950;
+  --nh-warn: #e3b341;
+  --nh-danger: #ff6b6b;
+  --nh-danger-strong: #dc3545;
+  --nh-fg: #ffffff;
+  --nh-shade: #000000;
+  --nh-radius-modal: 12px;
+  --nh-radius-panel: 6px;
+  --nh-radius-card: 10px;
+  --nh-radius-control: 6px;
+  --nh-font-mono: Consolas, "Courier New", monospace;
+
+  --actions-banner-background: linear-gradient(180deg, rgba(74, 144, 217, 0.32), rgba(32, 32, 32, 0.55));
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  font-family: Inter, Avenir, Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--text-color);
+  background: #101214;
+  overflow: hidden;
+}
+button { font: inherit; }

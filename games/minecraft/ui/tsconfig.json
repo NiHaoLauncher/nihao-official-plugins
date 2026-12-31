@@ -23,5 +23,5 @@
       "@shared": ["../../../../src-shared/index.ts"]
     }
   },
-  "include": ["src", "../../../../src-shared"]
+  "include": ["src", "dev", "../../../../src-shared"]
 }

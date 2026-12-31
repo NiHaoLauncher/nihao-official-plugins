@@ -20,6 +20,7 @@ import { SessionSelector } from "./profiles";
 import { PlaytimeModal } from "./playtime";
 import NIHAO_ICON from "@shared/assets/nihao-icon.png";
 import ClockIcon from "@shared/assets/icons/clock.svg?react";
+import GlobeIcon from "@shared/assets/icons/globe.svg?react";
 import { CrashModal, LaunchProgressModal, READY_STAGE, detectLaunchStage } from "./launchStatus";
 import { ShareModal } from "./share";
 import { ContentManagerPanel } from "./content";
@@ -741,7 +742,20 @@ function PlayTargetsBar({ name, versionId, disabled, target, onChange }: {
         onClick={() => onChange(active ? null : { kind, value })}
       >
         <span className="play-target-icon">
-          {icon ? <img src={icon} alt="" /> : kind === "world" ? "🌍" : "🖧"}
+          {icon
+            ? <img src={icon} alt="" />
+            : kind === "world"
+              ? <GlobeIcon className="play-target-glyph" />
+              : (
+                /* A server rack: two bays in a frame, same stroke weight as the shared icon set. */
+                <svg className="play-target-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <rect x="3.5" y="4" width="17" height="6.4" rx="1.8" />
+                  <rect x="3.5" y="13.6" width="17" height="6.4" rx="1.8" />
+                  <path d="M7 7.2h.01M7 16.8h.01" />
+                  <path d="M16 7.2h1.5M16 16.8h1.5" />
+                </svg>
+              )}
           {kind === "server" && status[value] && (
             <i className={`play-target-dot ${status[value].online ? "online" : "offline"}`} />
           )}

@@ -18,6 +18,7 @@ import { ModpackEntry, TileMenuTarget, OnlineModpack } from "./types";
 import { isManaged } from "./helpers";
 import { useGamePath, useSignedIn, useModpackPermissions, useBackgroundImage, useInstances, useDismiss, useInstallingNames, useOwnedPackIds } from "./hooks";
 import { LoaderLabel, ServiceLogo, ModpackBadge } from "./components";
+import CubesIcon from "@shared/assets/icons/cubes.svg?react";
 import { CreateModpackModal } from "./createModpack";
 
 export function ModpacksList() {
@@ -37,18 +38,13 @@ export function ModpacksList() {
   ];
 
   return (
-    <>
-      <div style={{ width: "calc(100% - 20px)", height: "50px", display: "flex", alignItems: "center", margin: "0 10px 0 10px" }}>
-        <nav style={{
-          display: "flex",
-          gap: "4px",
-          backgroundColor: "var(--second-background-color)",
-          borderRadius: "50px",
-          padding: "4px",
-        }}>
+    <div className="mc-page">
+      <div className="mc-page-head">
+        <nav className="pill-nav">
           {tabs.map((tab) => (
             <button
               key={tab.key}
+              className={activeTab === tab.key ? "active" : undefined}
               disabled={tab.disabled ?? false}
               onClick={() => setActiveTab(tab.key)}
               title={
@@ -58,38 +54,18 @@ export function ModpacksList() {
                     : t("minecraft.modpacks_list.public_no_permission", "Your account doesn't have permission to view public modpacks.")
                   : undefined
               }
-              style={{
-                padding: "8px 16px",
-                borderRadius: "50px",
-                border: "none",
-                backgroundColor: activeTab === tab.key ? "var(--main-color)" : "transparent",
-                color: tab.disabled ? "var(--text-disabled-color)" : "var(--text-color)",
-                fontSize: "14px",
-                fontWeight: 600,
-                cursor: tab.disabled ? "not-allowed" : "pointer",
-                opacity: tab.disabled ? 0.5 : 1,
-                transition: "background-color 0.2s",
-                boxShadow: "none",
-              }}
             >
               {tab.label}
             </button>
           ))}
         </nav>
-        <button
-          onClick={() => setCreateModpackModalOpen(true)}
-          style={{ marginLeft: "10px", backgroundColor: "var(--main-color)" }}
-        >
+        {/* How many instances this tab can show: the tabs say where you are, this says how much. */}
+        {activeTab !== "public" && <span className="mc-page-count">{instances.length}</span>}
+        <button className="mc-page-action" onClick={() => setCreateModpackModalOpen(true)}>
           <T k="minecraft.modpacks_list.customButtonLabel" alt="Create/Import" />
         </button>
       </div>
-      <div style={{
-        width: "100%",
-        height: "calc(100% - 50px)",
-        borderTopLeftRadius: "var(--border-radius)",
-        borderTopRightRadius: "var(--border-radius)"
-      }}
-      >
+      <div className="mc-page-body">
         {activeTab === "all" && (
           <InstancesGrid instances={instances} loading={loading} gamePath={gamePath} reload={reload} refresh={refresh} />
         )}
@@ -110,7 +86,7 @@ export function ModpacksList() {
           onCreated={reload}
         />
       </div>
-    </>
+    </div>
   )
 }
 
@@ -226,14 +202,21 @@ function InstancesGrid({
   const installing = useInstallingNames(refresh);
 
   if (loading) {
-    return <div style={{ padding: "20px", color: "var(--text-color, white)" }}>
-      <T k="minecraft.modpacks_list.loading" alt="Loading..." />
-    </div>;
+    return (
+      <div className="mc-state">
+        <span className="mc-state-spinner" />
+        <p>{t("minecraft.modpacks_list.loading", "Loading...")}</p>
+      </div>
+    );
   }
   if (instances.length === 0) {
-    return <div style={{ padding: "20px", color: "var(--text-color, white)" }}>
-      <T k="minecraft.modpacks_list.empty" alt="No instances yet — create one to get started." />
-    </div>;
+    return (
+      <div className="mc-state">
+        <span className="mc-state-icon"><CubesIcon /></span>
+        <h3>{t("minecraft.modpacks_list.empty_title", "No modpacks yet")}</h3>
+        <p>{t("minecraft.modpacks_list.empty", "No instances yet — create one to get started.")}</p>
+      </div>
+    );
   }
 
   return (
@@ -332,18 +315,22 @@ function ModpacksContent({
 
   if (!signedIn) {
     return (
-      <div style={{ padding: "20px", color: "var(--text-color, white)" }}>
-        {t("minecraft.modpacks_list.public_signin_required", "Sign in to your NiHao account to see public modpacks.")}
+      <div className="mc-state">
+        <span className="mc-state-icon"><CubesIcon /></span>
+        <p>{t("minecraft.modpacks_list.public_signin_required", "Sign in to your NiHao account to see public modpacks.")}</p>
       </div>
     );
   }
   if (loading) {
-    return <div style={{ padding: "20px", color: "var(--text-color, white)" }}>
-      <T k="minecraft.modpacks_list.loading" alt="Loading..." />
-    </div>;
+    return (
+      <div className="mc-state">
+        <span className="mc-state-spinner" />
+        <p>{t("minecraft.modpacks_list.loading", "Loading...")}</p>
+      </div>
+    );
   }
   if (listError) {
-    return <div style={{ padding: "20px", color: "var(--nh-danger)" }}>{listError}</div>;
+    return <div className="mc-state mc-state-error"><p>{listError}</p></div>;
   }
 
   const downloadedInstances = instances.filter((i) => i.profile.downloaded);
@@ -355,8 +342,9 @@ function ModpacksContent({
 
   if (downloadedInstances.length === 0 && notYetInstalled.length === 0) {
     return (
-      <div style={{ padding: "20px", color: "var(--text-color, white)" }}>
-        {t("minecraft.modpacks_list.public_empty", "No public modpacks yet.")}
+      <div className="mc-state">
+        <span className="mc-state-icon"><CubesIcon /></span>
+        <p>{t("minecraft.modpacks_list.public_empty", "No public modpacks yet.")}</p>
       </div>
     );
   }
