@@ -114,7 +114,7 @@ impl MinecraftProfile {
             .map_err(|e| format!("Cannot create instance directory: {}", e))?;
 
         let content = serde_json::to_string(self).map_err(|e| e.to_string())?;
-        launcher_common::write_atomic(&instance_dir.join(PROFILE_FILE_NAME), content.as_bytes())
+        modules_common::write_atomic(&instance_dir.join(PROFILE_FILE_NAME), content.as_bytes())
     }
 
     pub async fn load(instance_dir: &Path) -> Result<Self, String> {

@@ -7,7 +7,7 @@ edition = "2021"
 crate-type = ["cdylib"]
 
 [dependencies]
-launcher-common = { path = "../../../crates/modules-common" }
+modules-common = { git = "https://github.com/NiHaoLauncher/nihao-launcher" }
 
 tokio = { version = "1", features = ["full"] }
 tokio-stream = "0.1.17"

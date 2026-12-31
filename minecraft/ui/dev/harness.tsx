@@ -1,7 +1,7 @@
 /*
  * Standalone design harness for the Minecraft module UI.
  *
- *   npm run dev:ui     (from plugin-sources/games/minecraft/ui)
+ *   npm run dev:ui     (from plugin-sources/minecraft/ui)
  *
  * Renders the real pages (ModpacksList / Launch / Screenshots) with a mocked backend at the
  * launcher's real window size, inside a minimal copy of the launcher's page chrome. Nothing here

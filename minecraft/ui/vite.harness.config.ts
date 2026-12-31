@@ -23,7 +23,7 @@ export default defineConfig({
   ],
   resolve: {
     alias: [
-      { find: "@shared", replacement: path.resolve(__dirname, "../../../../src-shared") },
+      { find: "@shared", replacement: path.resolve(__dirname, "../../../src-shared") },
       { find: "@tauri-apps/api/tauri", replacement: path.resolve(__dirname, "dev/stubs/tauri.ts") },
       { find: /^@tauri-apps\/api\/(shell|dialog|event|window|app)$/, replacement: path.resolve(__dirname, "dev/stubs/api.ts") },
     ],

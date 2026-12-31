@@ -16,7 +16,7 @@ use crate::library::{
     MinecraftInstance,
 };
 
-launcher_common::declare_service![
+modules_common::declare_service![
     get_modpacks(),
     create_modpack(name: String, core: String, version: String, loader: Option<String>, nihao_client: Option<bool>),
     get_nihao_client(core: String, version: String),

@@ -1,4 +1,4 @@
-use launcher_common::{GameInfo, GameSupport, declare_module_call};
+use modules_common::{GameInfo, GameSupport, declare_module_call};
 use rust_embed::RustEmbed;
 use base64::{Engine as _, engine::general_purpose};
 
@@ -15,7 +15,7 @@ pub struct MinecraftSupport;
 
 impl GameSupport for MinecraftSupport {
     fn game(&self) -> GameInfo {
-        let mut info = launcher_common::game_info_from_cargo!();
+        let mut info = modules_common::game_info_from_cargo!();
         info.name = "Minecraft";
         info.api_version = "1.7.10 - 1.19.2+ (Vanilla, Fabric)";
 
@@ -41,7 +41,7 @@ impl GameSupport for MinecraftSupport {
     }
 }
 
-launcher_common::export_plugin!(MinecraftSupport, MinecraftSupport);
+modules_common::export_plugin!(MinecraftSupport, MinecraftSupport);
 
 fn mime_for(path: &str) -> &'static str {
     match std::path::Path::new(path).extension().and_then(|s| s.to_str()) {

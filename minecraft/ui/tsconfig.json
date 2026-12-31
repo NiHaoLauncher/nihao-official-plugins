@@ -19,9 +19,9 @@
     "noFallthroughCasesInSwitch": true,
     "baseUrl": ".",
     "paths": {
-      "@shared/*": ["../../../../src-shared/*"],
-      "@shared": ["../../../../src-shared/index.ts"]
+      "@shared/*": ["../../../src-shared/*"],
+      "@shared": ["../../../src-shared/index.ts"]
     }
   },
-  "include": ["src", "dev", "../../../../src-shared"]
+  "include": ["src", "dev", "../../../src-shared"]
 }

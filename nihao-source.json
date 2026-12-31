@@ -6,7 +6,7 @@
       "id": "minecraft",
       "name": "Minecraft",
       "description": "Збірки, моди та запуск гри.",
-      "banner": "games/minecraft/ui/src/assets/minecraft/banner.png",
+      "banner": "minecraft/ui/src/assets/minecraft/banner.png",
       "downloads": { "windows-x64": "minecraft-windows-x64.zip" }
     }
   ],

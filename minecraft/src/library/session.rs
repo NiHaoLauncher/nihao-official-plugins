@@ -3,8 +3,8 @@ use std::path::Path;
 use serde::{Deserialize, Serialize};
 use tokio::fs;
 
-pub use launcher_common::GAME_SETTINGS_FILE_NAME;
-use launcher_common::read_game_settings;
+pub use modules_common::GAME_SETTINGS_FILE_NAME;
+use modules_common::read_game_settings;
 
 fn default_service() -> String {
     "offline".to_string()
@@ -47,7 +47,7 @@ async fn write_full(game_path: &str, obj: serde_json::Map<String, serde_json::Va
         .map_err(|e| format!("Cannot create game folder: {}", e))?;
     let file = Path::new(game_path).join(GAME_SETTINGS_FILE_NAME);
     let content = serde_json::to_string_pretty(&serde_json::Value::Object(obj)).map_err(|e| e.to_string())?;
-    launcher_common::write_atomic(&file, content.as_bytes())
+    modules_common::write_atomic(&file, content.as_bytes())
 }
 
 /// Never errors: a missing file means no profiles, and so does a damaged one (which is left as it

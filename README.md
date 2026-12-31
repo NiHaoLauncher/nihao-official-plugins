@@ -6,12 +6,13 @@ The launcher reads `nihao-source.json` from here and downloads the files from th
 | Path | What it is |
 |---|---|
 | `nihao-source.json` | What this source offers. |
-| `games/<id>/` | One game module: a Rust crate, its UI in `ui/`, translations in `lang/`. |
+| `<id>/` | One game module: a Rust crate, its UI in `ui/`, translations in `lang/`. |
 
 ## Build
 
-The modules use the launcher's shared code (`crates/modules-common`, `src-shared`), so they build inside the
-launcher's repository, where this one is the submodule `plugin-sources`:
+The Rust side takes the launcher's `modules-common` from its repository. The UI uses the launcher's `src-shared` by
+path, so a whole module is built inside the launcher's repository, where this one is the submodule
+`plugin-sources`:
 
 ```
 git clone --recurse-submodules https://github.com/NiHaoLauncher/nihao-launcher
